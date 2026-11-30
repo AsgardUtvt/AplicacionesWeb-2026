@@ -2,47 +2,56 @@
 namespace App\Modules\Voluntario\Controllers;
 
 use App\Core\Controller;
-use App\Modules\Voluntario\Models\VoluntariadoModel;
+use App\Modules\Voluntario\Models\RestauracionModel;
+use App\Modules\Voluntario\Models\VoluntarioModel;
 
-require_once __DIR__ . '/../Models/VoluntariadoModel.php';
+class VoluntarioController extends Controller {
 
-class VoluntarioController extends Controller
-{
-    private VoluntariadoModel $model;
-
-    public function __construct()
-    {
-        $this->model = new VoluntariadoModel();
-    }
-
-    public function index(): void
-    {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $accion = $_POST['accion'] ?? 'crear';
-            $datos = [
-                'voluntariado_name' => $_POST['voluntariado_name'] ?? '',
-                'voluntariado_objetivo' => $_POST['voluntariado_objetivo'] ?? '',
-                'voluntariado_fecha_inicio' => str_replace('T', ' ', $_POST['voluntariado_fecha_inicio'] ?? ''),
-                'voluntariado_fecha_fin' => str_replace('T', ' ', $_POST['voluntariado_fecha_fin'] ?? ''),
-                'voluntariado_propietario' => isset($_POST['voluntariado_propietario']) ? 1 : 0,
-                'id_ubicacion' => (int) ($_POST['id_ubicacion'] ?? 1),
-            ];
-
-            if ($accion === 'crear') {
-                $this->model->crear($datos);
-            } elseif ($accion === 'actualizar' && !empty($_POST['id_voluntariado'])) {
-                $this->model->actualizar((int) $_POST['id_voluntariado'], $datos);
-            } elseif ($accion === 'eliminar' && !empty($_POST['id_voluntariado'])) {
-                $this->model->eliminar((int) $_POST['id_voluntariado']);
-            }
+    public function index(): void {
+        
+        // 1. Autocompletado (API)
+        if (isset($_GET['buscar_cp'])) { 
+            header('Content-Type: application/json; charset=utf-8');
+            $model = new RestauracionModel();
+            echo json_encode($model->buscarPorCodigoPostal($_GET['cp'] ?? ''));
+            exit;
         }
 
-        $editar = !empty($_GET['editar']) ? $this->model->obtener((int) $_GET['editar']) : null;
-        $lista = $this->model->listar();
+        // 2. POST: Guardar el proyecto
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion']) && $_POST['accion'] === 'crear') {
+            
+            $modelo = new RestauracionModel();
+            $modelo->nombre_proyecto = $_POST['nombre_proyecto'] ?? '';
+            $modelo->tipo_ecosistema = $_POST['tipo_ecosistema'] ?? '';
+            $modelo->arboles_meta = (int)($_POST['arboles_meta'] ?? 0);
+            $modelo->fecha_inicio = $_POST['fecha_inicio'] ?? date('Y-m-d');
+            $modelo->id_codigo_postal = (int)($_POST['id_codigo_postal'] ?? 0);
 
-        $this->view("VoluntariadoView", [
-            "lista" => $lista,
-            "editar" => $editar
-        ]);
+            $resultado = $modelo->registrarProyecto();
+
+            if ($resultado['ok']) {
+                // se redirige la URL en el ViewService
+                header("Location: /voluntario/voluntariado-cerca?id_proyecto=" . $resultado['id']);
+                exit;
+            } else {
+                echo "<script>alert('Error al guardar: " . addslashes($resultado['error']) . "');</script>";
+            }
+        }
+        // 3. GET: Mostrar la lista de voluntarios
+        if (isset($_GET['id_proyecto'])) {
+            $id_proyecto = (int)$_GET['id_proyecto'];
+            $modelVol = new VoluntarioModel();
+            $lista = $modelVol->obtenerVoluntariosCerca($id_proyecto);
+            
+            // Pasamos los datos a la vista
+            $lista = $lista; // Variable que usará la vista
+            \App\Services\ViewService::require_view('voluntariado'); 
+            return;
+        }
+
+        // 4. Por defecto: Mostrar el formulario de restauración
+        $modelo = new RestauracionModel();
+        $lista = $modelo->consultarTodos(); // Para mostrar la lista de proyectos
+        \App\Services\ViewService::require_view('restauracion'); // ruta ViewService
     }
 }

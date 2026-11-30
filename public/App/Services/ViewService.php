@@ -10,7 +10,10 @@ class ViewService{
         'recuperar_cuenta' => 'Auth/LoginRecuperarCuentaView',
         'datos_recuperar_cuenta' => 'Auth/LoginDatosRecuperarCuenta',
         'cambiar_contrasena' => 'Auth/LoginCambioContrasenaView',
-
+        //Restauración
+        'restauracion' => 'Voluntario/RestauracionView',
+        //Voluntarios
+        'voluntariado' => 'Voluntario/VoluntariosCercaView',
         //Donacion
         'generar_donacion' => 'Donacion/DonacionGenerarView',
         //Menu
@@ -46,8 +49,11 @@ class ViewService{
         case '/auth/login':
             self::require_view('login');
             break;
-        case '/auth/generar-cuenta':
-            self::require_view('generar_cuenta');
+        case '/voluntario/restauracion':
+            self::require_view('restauracion');
+            break;
+        case '/voluntario/voluntariado-cerca':
+            self::require_view('voluntariado');
             break;
         case '/auth/login':
             self::require_view('login');
