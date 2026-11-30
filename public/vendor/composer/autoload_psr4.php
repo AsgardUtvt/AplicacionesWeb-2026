@@ -27,6 +27,7 @@ return array(
     'App\\Transports\\' => array($baseDir . '/App/Transports'),
     'App\\Services\\' => array($baseDir . '/App/Services'),
     'App\\Modules\\' => array($baseDir . '/App/Modules'),
+    'App\\ModelsApp\\' => array($baseDir . '/App/ModelsApp'),
     'App\\Interfaces\\' => array($baseDir . '/App/Interfaces'),
     'App\\GlobalSingleton\\' => array($baseDir . '/App/GlobalSingleton'),
     'App\\Factories\\' => array($baseDir . '/App/Factories'),

@@ -54,6 +54,7 @@ class ComposerStaticInitd751713988987e9331980363e24189ce
             'App\\Transports\\' => 15,
             'App\\Services\\' => 13,
             'App\\Modules\\' => 12,
+            'App\\ModelsApp\\' => 14,
             'App\\Interfaces\\' => 15,
             'App\\GlobalSingleton\\' => 20,
             'App\\Factories\\' => 14,
@@ -148,6 +149,10 @@ class ComposerStaticInitd751713988987e9331980363e24189ce
         array (
             0 => __DIR__ . '/../..' . '/App/Modules',
         ),
+        'App\\ModelsApp\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/App/ModelsApp',
+        ),
         'App\\Interfaces\\' =>
         array (
             0 => __DIR__ . '/../..' . '/App/Interfaces',
@@ -183,6 +188,7 @@ class ComposerStaticInitd751713988987e9331980363e24189ce
         'App\\GlobalSingleton\\GlobalSingleton' => __DIR__ . '/../..' . '/App/GlobalSingleton/GlobalSingleton.php',
         'App\\Interfaces\\DataBaseInterface' => __DIR__ . '/../..' . '/App/Interfaces/DataBaseInterface.php',
         'App\\Interfaces\\SenderMessagesInterface' => __DIR__ . '/../..' . '/App/Interfaces/SenderMessagesInterface.php',
+        'App\\ModelsApp\\UbicacionModel' => __DIR__ . '/../..' . '/App/ModelsApp/UbicacionModel.php',
         'App\\Modules\\Auth\\Controllers\\LoginController' => __DIR__ . '/../..' . '/App/Modules/Auth/Controllers/LoginController.php',
         'App\\Modules\\Auth\\Enums\\View' => __DIR__ . '/../..' . '/App/Modules/Auth/Enums/View.php',
         'App\\Modules\\Auth\\Models\\LoginModel' => __DIR__ . '/../..' . '/App/Modules/Auth/Models/LoginModel.php',

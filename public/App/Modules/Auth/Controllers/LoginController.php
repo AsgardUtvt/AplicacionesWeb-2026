@@ -49,13 +49,11 @@ class LoginController {
         $usuarioModel->usuario_calle_derecha = $_POST['calleDos'];
         $usuarioModel->usuario_num_exterior = $_POST['numEx'];
         $usuarioModel->usuario_num_interior = $_POST['numInt'];
-        $usuarioModel->id_estado= 1;
-        $usuarioModel->id_tipo_usuario = 1;
+        $usuarioModel->id_estado= GeneralServices::obtener_id_estado($_POST['estado']);
+        $usuarioModel->id_tipo_usuario = GeneralServices::obtener_id_tipo_usuario($_POST['usuario']);
         extract($usuarioModel->insertarusuario());
-        if($resultado){
-        }
-        else{
-        }
+
+        return $resultado;
     }
 
 

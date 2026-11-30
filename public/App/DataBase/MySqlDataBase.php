@@ -25,6 +25,13 @@ class MySqlDataBase implements DataBaseInterface {
         $this->port = (int)($_ENV['PORT']?? '');
     }
 
+    private function iniciarConexion(){
+        $this->con = new mysqli($this->host, $this->user, $this->pass, $this->db, $this->port);
+        if($this->con->connect_error){
+            die("Error 505");
+        }
+    }
+
     private function __clone(){
     }
 
@@ -40,9 +47,8 @@ class MySqlDataBase implements DataBaseInterface {
     }
     public function conectar(): mysqli
     {
-        $this->con = new mysqli($this->host, $this->user, $this->pass, $this->db, $this->port);
-        if($this->con->connect_error){
-            die("Error 505");
+        if($this->con == null){
+            $this->iniciarConexion();
         }
         return $this->con;
     }

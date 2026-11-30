@@ -1,21 +1,29 @@
 <?php
 
+use App\Modules\Auth\Controllers\LoginController;
+use App\Services\GeneralServices;
 use App\Services\ViewService;
 
-$nombre = $_POST['nombre'];
-$paterno=$_POST['paterno'];
-$materno=$_POST['materno'] ;
-$email=$_POST['email'] ;
-$password=$_POST['password'] ;
-$localidad=$_POST['localidad'];
-$colonia=$_POST['colonia'];
-$cp=$_POST['codigoPostal'];
-$municipio=$_POST['municipio'];
-$principalstreet=$_POST['callePrincipal'];
-$onestreet=$_POST['calleUno'];
-$twostreet=$_POST['calleDos'];
-$exteriornum=$_POST['numEx'];
-$interiornum=$_POST['numInt'];
+
+$loginController = new LoginController();
+$nombre = $_POST['nombre'] ?? '';
+$paterno=$_POST['paterno'] ?? '';
+$materno=$_POST['materno'] ?? '' ;
+$email=$_POST['email']  ?? '';
+$password=$_POST['password']  ?? '';
+$localidad=$_POST['localidad'] ?? '';
+$colonia=$_POST['colonia'] ?? '';
+$cp=$_POST['codigoPostal'] ?? '';
+$municipio=$_POST['municipio'] ?? '';
+$principalstreet=$_POST['callePrincipal'] ?? '';
+$onestreet=$_POST['calleUno'] ?? '';
+$twostreet=$_POST['calleDos'] ?? '';
+$exteriornum=$_POST['numEx'] ?? '';
+$interiornum=$_POST['numInt'] ?? '';
+
+$estados = GeneralServices::obtener_estados();
+$tipos_usuarios = GeneralServices::obtener_tipos_usuario();
+
 
 if(isset($_POST['generar']))
 {
@@ -23,7 +31,16 @@ if(isset($_POST['generar']))
     {
         ViewService::soloAlerta("Faltan llenar datos");
     }else{
-         r
+         if($loginController->usuarioview())
+         {
+             $_POST = [];
+             ViewService::url('/menu/menu-view');
+         }
+         else
+         {
+             $_POST = [];
+             ViewService::url('/auth/login');
+         }
     }
 }
 ?>
@@ -33,6 +50,7 @@ if(isset($_POST['generar']))
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../../css/style-general.css" />
     <title>Generar usuario</title>
     <h1>Generar usuario</h1>
 </head>
@@ -72,7 +90,26 @@ if(isset($_POST['generar']))
         <br>
         <input type="text" placeholder="Numero interior" name="numInt"/>
         <br>
+        <select name="estado">
+            <option value="">Estado</option>
+<?php foreach($estados as $estado): ?>
+            <option value="<?= htmlspecialchars($estado['estado'],ENT_QUOTES, 'utf-8') ?>">
+                <?= htmlspecialchars($estado['estado'], ENT_QUOTES, 'utf-8') ?>
+            </option>
+<?php endforeach; ?>
+        </select>
+        <br>
+        <select name="usuario">
+            <option value="">Tipo usuario</option>
+<?php foreach($tipos_usuarios as $tipo_usuario): ?>
+            <option value="<?= htmlspecialchars($tipo_usuario['tipo_usuario'], ENT_QUOTES, 'utf-8') ?>">
+                <?= htmlspecialchars($tipo_usuario['tipo_usuario'], ENT_QUOTES, 'utf-8') ?>
+            </option>
+<?php endforeach; ?>
+        </select>
+        <br>
         <input type="submit" value="Generar usuario" id="generarUsuario" name="generar"/>
+        <br>
     </form> 
 </body>
 </html>

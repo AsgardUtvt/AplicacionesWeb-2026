@@ -121,7 +121,7 @@ class UsuarioModel {
     }
 
     public function comprobar_usuario(string $email): array {
-        $sql = "SELECT u.usuario_password AS pass, u.usuario_name, u.id_usuario, u.usuario_correo  FROM usuario u WHERE BINARY u.usuario_correo = ?";
+        $sql = "SELECT u.usuario_password AS pass, u.usuario_name AS name, u.id_usuario AS id_usuario, u.usuario_correo as Correo  FROM usuario u WHERE BINARY u.usuario_correo = ?";
         $stmt = $this->con->prepare($sql);
         if($stmt){
             $stmt->bind_param("s", $email);

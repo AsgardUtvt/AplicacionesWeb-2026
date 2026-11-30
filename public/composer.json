@@ -9,7 +9,9 @@
             "App\\Interfaces\\" : "App/Interfaces/",
             "App\\Factories\\" : "App/Factories",
             "App\\Transports\\" : "App/Transports",
-            "App\\DTOs\\" : "App/DTOs"
+            "App\\DTOs\\" : "App/DTOs",
+            "App\\ModelsApp\\" : "App/ModelsApp"
+
 
         }
     },

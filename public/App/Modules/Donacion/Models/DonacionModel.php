@@ -16,4 +16,6 @@ class DonacionModel {
     public $id_ubicacion;
     public $donacion_imagen;
 
+    
+
 }
