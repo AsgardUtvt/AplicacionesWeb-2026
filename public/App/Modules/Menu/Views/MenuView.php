@@ -395,19 +395,19 @@ namespace App\Modules\Menu\Views;
         </div>
 
         <div class="sidebar-actions">
-            <a href="generar_donacion" class="action-item">
+            <a href="/donacion/donaciones" class="action-item">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 20h9"></path>
                     <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                 </svg>
-                <span class="action-text">Nueva Campaña</span>
+                <span class="action-text">Donaciones</span>
             </a>
-            <a href="donacion" class="action-item">
+            <a href="/voluntario/voluntariado-cerca" class="action-item">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <span class="action-text">Buscar Causas</span>
+                <span class="action-text">Voluntariado</span>
             </a>
             <a href="#transparencia" class="action-item library-item">
                 <div style="display:flex; align-items:center; gap:12px; flex:1; overflow:hidden;">
@@ -437,17 +437,21 @@ namespace App\Modules\Menu\Views;
 
     <!-- Contenido principal -->
     <div class="main-content">
+        <!-- Iframe para cargar las vistas sin redirección -->
+        <iframe id="contentFrame" style="width: 100%; height: 100vh; border: none; display: none;"></iframe>
+        
+        <!-- Vista por defecto -->
         <section id="inicio">
             <h1>Campaña Actual: Agua Potable</h1>
             <p>Haz clic en la flecha para expandir el menú. El contenido permanece fijo.</p>
         </section>
     </div>
 
+
     <script>
         const sidebar = document.getElementById('sidebar');
         const toggleBtn = document.getElementById('toggleBtn');
         const overlay = document.getElementById('sidebarOverlay');
-        const upgradeBtn = document.getElementById('upgradeBtn');
         const listItems = document.querySelectorAll('.list-item');
 
         function toggleSidebar() {
@@ -465,8 +469,27 @@ namespace App\Modules\Menu\Views;
             });
         });
 
-        upgradeBtn.addEventListener('click', () => {
-            alert('Función Upgrade: Próximamente disponible para donantes premium.');
+        // --- NUEVO: Interceptar navegación del sidebar ---
+        document.querySelectorAll('.action-item').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const url = link.getAttribute('href');
+                
+                // Si es una ruta interna (ej: /donacion/donaciones) y no un ancla (#)
+                if (url && url.startsWith('/') && !url.startsWith('#')) {
+                    e.preventDefault(); // Evita la redirección del navegador
+                    
+                    const frame = document.getElementById('contentFrame');
+                    const inicioSection = document.getElementById('inicio');
+                    
+                    frame.src = url;
+                    frame.style.display = 'block';
+                    
+                    // Oculta la sección de inicio para mostrar solo el iframe
+                    if (inicioSection) {
+                        inicioSection.style.display = 'none';
+                    }
+                }
+            });
         });
     </script>
 </body>
