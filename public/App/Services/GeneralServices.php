@@ -69,5 +69,11 @@ class GeneralServices{
         $stmt->close();
         return $result;
     }
+
+    public static function imagenBase64($imagen)
+    {
+        $base64 = base64_encode($imagen);
+        return $base64;
+    }
 }
 ?>
