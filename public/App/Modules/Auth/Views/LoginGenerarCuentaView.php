@@ -27,7 +27,7 @@ $tipos_usuarios = GeneralServices::obtener_tipos_usuario();
 
 if(isset($_POST['generar']))
 {
-    if(empty(trim($nombre)) || empty(trim($paterno)) ||empty(trim($materno)) ||empty(trim($email)) ||empty(trim($password)) ||empty(trim($localidad)) ||empty(trim($colonia)) ||empty(trim($cp)) ||empty(trim($municipio)) ||empty(trim($principalstreet)) ||empty(trim($onestreet)) ||empty(trim($twostreet)) ||empty(trim($exteriornum)))
+    if(empty(trim($nombre)) || empty(trim($paterno)) ||empty(trim($materno)) ||empty(trim($email)) ||empty(trim($password)))
     {
         ViewService::soloAlerta("Faltan llenar datos");
     }else{

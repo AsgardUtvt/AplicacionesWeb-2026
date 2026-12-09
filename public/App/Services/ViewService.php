@@ -16,6 +16,7 @@ class ViewService{
         'voluntariado' => 'Voluntario/VoluntariosCercaView',
         //Donacion
         'generar_donacion' => 'Donacion/DonacionGenerarView',
+        'donar' => 'Donacion/DonacionDonarView',
         //Menu
         'menu' => 'Menu/MenuView'
     ];
@@ -39,8 +40,8 @@ class ViewService{
         case '/donacion/generar-donacion':
             self::require_view('generar_donacion');
             break;
-        case '/auth/login':
-            self::require_view('login');
+        case '/donacion/donar':
+            self::require_view('donar');
             break;
             //Menu
         case '/menu/menu-view':
