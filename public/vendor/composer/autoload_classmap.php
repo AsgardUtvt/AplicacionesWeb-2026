@@ -22,6 +22,8 @@ return array(
     'App\\Modules\\Donacion\\Models\\DonacionModel' => $baseDir . '/App/Modules/Donacion/Models/DonacionModel.php',
     'App\\Modules\\Usuario\\Models\\UsuarioModel' => $baseDir . '/App/Modules/Usuario/Models/UsuarioModel.php',
     'App\\Modules\\Voluntario\\Controllers\\VoluntarioController' => $baseDir . '/App/Modules/Voluntario/Controllers/VoluntarioController.php',
+    'App\\Modules\\Voluntario\\Models\\RestauracionModel' => $baseDir . '/App/Modules/Voluntario/Models/RestauracionModel.php',
+    'App\\Modules\\Voluntario\\Models\\VoluntarioModel' => $baseDir . '/App/Modules/Voluntario/Models/VoluntarioModel.php',
     'App\\Services\\EmailService' => $baseDir . '/App/Services/EmailService.php',
     'App\\Services\\GeneralServices' => $baseDir . '/App/Services/GeneralServices.php',
     'App\\Services\\MessageService' => $baseDir . '/App/Services/MessageService.php',

@@ -17,41 +17,62 @@ class VoluntarioController extends Controller {
             exit;
         }
 
-        // 2. POST: Guardar el proyecto
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion']) && $_POST['accion'] === 'crear') {
-            
+        // 2. POST: Guardar o Actualizar el proyecto
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion'])) {
             $modelo = new RestauracionModel();
+            
             $modelo->nombre_proyecto = $_POST['nombre_proyecto'] ?? '';
             $modelo->tipo_ecosistema = $_POST['tipo_ecosistema'] ?? '';
             $modelo->arboles_meta = (int)($_POST['arboles_meta'] ?? 0);
             $modelo->fecha_inicio = $_POST['fecha_inicio'] ?? date('Y-m-d');
             $modelo->id_codigo_postal = (int)($_POST['id_codigo_postal'] ?? 0);
+            
+            $_POST['ubicacion_calle_principal'] = $_POST['ubicacion_calle_principal'] ?? 'S/N';
+            $_POST['ubicacion_num_exterior'] = $_POST['ubicacion_num_exterior'] ?? 'S/N';
 
-            $resultado = $modelo->registrarProyecto();
+            if ($_POST['accion'] === 'crear') {
+                $resultado = $modelo->registrarProyecto();
+            } elseif ($_POST['accion'] === 'actualizar' && !empty($_POST['id_restauracion'])) {
+                $resultado = $modelo->actualizarProyecto((int)$_POST['id_restauracion']);
+            }
 
-            if ($resultado['ok']) {
-                // se redirige la URL en el ViewService
-                header("Location: /voluntario/voluntariado-cerca?id_proyecto=" . $resultado['id']);
+            if ($resultado['ok'] ?? false) {
+                header("Location: /voluntario/restauracion");
                 exit;
             } else {
-                echo "<script>alert('Error al guardar: " . addslashes($resultado['error']) . "');</script>";
+                echo "<script>alert('Error: " . addslashes($resultado['error'] ?? 'Desconocido') . "');</script>";
             }
         }
-        // 3. GET: Mostrar la lista de voluntarios
+
+        // 3. GET: Eliminar proyecto
+        if (isset($_GET['eliminar'])) {
+            $modelo = new RestauracionModel();
+            $modelo->eliminarProyecto((int)$_GET['eliminar']);
+            header("Location: /voluntario/restauracion");
+            exit;
+        }
+
+        // 4. GET: Cargar datos para Editar
+        $proyectoEditar = null;
+        if (isset($_GET['editar'])) {
+            $modelo = new RestauracionModel();
+            $proyectoEditar = $modelo->obtenerProyecto((int)$_GET['editar']);
+        }
+
+        // 5. Mostrar Voluntarios Cerca (si se pide)
         if (isset($_GET['id_proyecto'])) {
-            $id_proyecto = (int)$_GET['id_proyecto'];
             $modelVol = new VoluntarioModel();
-            $lista = $modelVol->obtenerVoluntariosCerca($id_proyecto);
-            
-            // Pasamos los datos a la vista
-            $lista = $lista; // Variable que usará la vista
+            $lista = $modelVol->obtenerVoluntariosCerca((int)$_GET['id_proyecto']);
             \App\Services\ViewService::require_view('voluntariado'); 
             return;
         }
 
-        // 4. Por defecto: Mostrar el formulario de restauración
+        // 6. Por defecto: Mostrar la vista principal
         $modelo = new RestauracionModel();
-        $lista = $modelo->consultarTodos(); // Para mostrar la lista de proyectos
-        \App\Services\ViewService::require_view('restauracion'); // ruta ViewService
+        $lista = $modelo->consultarTodos(); 
+        
+        // Incluimos la vista pasándole las variables
+        require_once __DIR__ . '/../Views/RestauracionView.php'; 
+        exit;
     }
 }

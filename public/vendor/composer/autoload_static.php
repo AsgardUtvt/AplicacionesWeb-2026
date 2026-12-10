@@ -196,6 +196,8 @@ class ComposerStaticInitd751713988987e9331980363e24189ce
         'App\\Modules\\Donacion\\Models\\DonacionModel' => __DIR__ . '/../..' . '/App/Modules/Donacion/Models/DonacionModel.php',
         'App\\Modules\\Usuario\\Models\\UsuarioModel' => __DIR__ . '/../..' . '/App/Modules/Usuario/Models/UsuarioModel.php',
         'App\\Modules\\Voluntario\\Controllers\\VoluntarioController' => __DIR__ . '/../..' . '/App/Modules/Voluntario/Controllers/VoluntarioController.php',
+        'App\\Modules\\Voluntario\\Models\\RestauracionModel' => __DIR__ . '/../..' . '/App/Modules/Voluntario/Models/RestauracionModel.php',
+        'App\\Modules\\Voluntario\\Models\\VoluntarioModel' => __DIR__ . '/../..' . '/App/Modules/Voluntario/Models/VoluntarioModel.php',
         'App\\Services\\EmailService' => __DIR__ . '/../..' . '/App/Services/EmailService.php',
         'App\\Services\\GeneralServices' => __DIR__ . '/../..' . '/App/Services/GeneralServices.php',
         'App\\Services\\MessageService' => __DIR__ . '/../..' . '/App/Services/MessageService.php',

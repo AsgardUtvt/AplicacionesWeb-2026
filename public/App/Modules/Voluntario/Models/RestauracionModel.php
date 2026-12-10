@@ -74,14 +74,17 @@ class RestauracionModel {
         $this->con->begin_transaction();
         try {
             // 1. Insertar ubicación
-            $sqlUbi = "INSERT INTO ubicacion (id_codigo_postal, ubicacion_calle_principal, ubicacion_num_exterior) 
-                       VALUES (?, ?, ?)";
+            $sqlUbi = "INSERT INTO ubicacion (id_codigo_postal, ubicacion_calle_principal, ubicacion_calle_izquierda, ubicacion_calle_derecha, ubicacion_num_exterior, ubicacion_num_interior) 
+                VALUES (?, ?, ?, ?, ?, ?)";
             $stmtUbi = $this->con->prepare($sqlUbi);
             if (!$stmtUbi) throw new \Exception("Error prepare ubicacion: " . $this->con->error);
             
             $calle = $_POST['ubicacion_calle_principal'] ?? 'S/N';
             $numExt = $_POST['ubicacion_num_exterior'] ?? 'S/N';
-            $stmtUbi->bind_param("iss", $this->id_codigo_postal, $calle, $numExt);
+            $calleIzq = "N/A"; 
+            $calleDer = "N/A";
+            $numInt = "S/N";
+            $stmtUbi->bind_param("isssss", $this->id_codigo_postal, $calle, $calleIzq, $calleDer, $numExt, $numInt);
             if (!$stmtUbi->execute()) throw new \Exception("Error insert ubicacion: " . $stmtUbi->error);
             $id_ubicacion = (int) $this->con->insert_id;
             $stmtUbi->close();
@@ -171,5 +174,37 @@ class RestauracionModel {
         $res = $stmt->get_result()->fetch_assoc();
         $stmt->close();
         return $res ?: [];
+    }
+
+    // Actualizar un proyecto y su ubicación
+    public function actualizarProyecto(int $id_restauracion): array {
+        $this->con->begin_transaction();
+        try {
+            $actual = $this->obtenerProyecto($id_restauracion);
+            if (empty($actual)) throw new \Exception("Proyecto no encontrado");
+            $id_ubicacion = (int)$actual['id_ubicacion'];
+
+            // Actualizar ubicación
+            $sqlUbi = "UPDATE ubicacion SET id_codigo_postal = ?, ubicacion_calle_principal = ?, ubicacion_num_exterior = ? WHERE id_ubicacion = ?";
+            $stmt = $this->con->prepare($sqlUbi);
+            $calle = $_POST['ubicacion_calle_principal'] ?? 'S/N';
+            $numExt = $_POST['ubicacion_num_exterior'] ?? 'S/N';
+            $stmt->bind_param("issi", $this->id_codigo_postal, $calle, $numExt, $id_ubicacion);
+            $stmt->execute();
+            $stmt->close();
+
+            // Actualizar restauración
+            $sql = "UPDATE restauracion SET nombre_proyecto = ?, tipo_ecosistema = ?, arboles_meta = ?, fecha_inicio = ? WHERE id_restauracion = ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("ssisi", $this->nombre_proyecto, $this->tipo_ecosistema, $this->arboles_meta, $this->fecha_inicio, $id_restauracion);
+            $stmt->execute();
+            $stmt->close();
+
+            $this->con->commit();
+            return ["ok" => true];
+        } catch (\Throwable $e) {
+            $this->con->rollback();
+            return ["ok" => false, "error" => $e->getMessage()];
+        }
     }
 }
