@@ -8,7 +8,6 @@ class ViewService{
         'login' => 'Auth/LoginView',
         'generar_cuenta' => 'Auth/LoginGenerarCuentaView',
         'recuperar_cuenta' => 'Auth/LoginRecuperarCuentaView',
-        'datos_recuperar_cuenta' => 'Auth/LoginDatosRecuperarCuenta',
         'cambiar_contrasena' => 'Auth/LoginCambioContrasenaView',
         //Restauración
         'restauracion' => 'Voluntario/RestauracionView',
@@ -18,7 +17,9 @@ class ViewService{
         'generar_donacion' => 'Donacion/DonacionGenerarView',
         'donar' => 'Donacion/DonacionDonarView',
         //Menu
-        'menu' => 'Menu/MenuView'
+        'menu' => 'Menu/MenuView',
+        //SobreNosotros
+        'sobre_nosotros' => 'SobreNosotros/SobreNosotrosView'
     ];
 
     public static function url(string $uri){
@@ -47,8 +48,9 @@ class ViewService{
         case '/menu/menu-view':
             self::require_view('menu');
             break;
-        case '/auth/login':
-            self::require_view('login');
+            //SobreNosotros
+        case '/sobre-nosotros/':
+            self::require_view('sobre_nosotros');
             break;
         case '/voluntario/restauracion':
             self::require_view('restauracion');

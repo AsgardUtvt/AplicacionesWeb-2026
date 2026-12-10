@@ -12,7 +12,7 @@
 <body>
     <section calss="section">
         <div id="jessica">
-            <img src="./img/jessica.jpg" width="200px" height="200px" />
+            <img src="../../../img/jessica.jpg" width="200px" height="200px" />
             <h2>Jessica</h2>
             <h2>Cofundador</h2>
             <div id="informacion" >
@@ -21,7 +21,7 @@
             </div>
         </div>
         <div id="asgard">
-            <img src="./img/asgard.jpg" width="200px" height="200px" />
+            <img src="../../../img/asgard.jpg" width="200px" height="200px" />
             <h2>Asgard</h2>
             <h2>Cofundador</h2>
             <div id="informacion" >
@@ -30,12 +30,12 @@
             </div>
         </div>
         <div id="uriel">
-            <img src="./img/imagen-defecto.png" width="200px" height="200px" />
+            <img src="../../../img/imagen-defecto.png" width="200px" height="200px" />
             <h2>Uriel Tonatiuh</h2>
             <label> Cuadro especial para Uriel Tonatiuh</label>
         </div>
         <div id="regina">
-            <img src="./img/regina.jpeg" width="200px" height="200px" />
+            <img src="../../../img/regina.jpeg" width="200px" height="200px" />
             <h2>Regina Elizabeth</h2>
             <h2>Cofundador</h2>
             <div id="informacion" >
