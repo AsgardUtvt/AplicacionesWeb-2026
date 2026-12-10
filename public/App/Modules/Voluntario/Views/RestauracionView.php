@@ -13,26 +13,29 @@
         </div>
         <div class="card-body">
             <!-- Action vacío para que envíe los datos a la misma URL actual -->
-            <form action="/index.php" method="POST">
-                <input type="hidden" name="accion" value="crear">
-                
+            <form action="/voluntario/restauracion" method="POST">
+                <input type="hidden" name="accion" value="<?= isset($proyectoEditar['id_restauracion']) ? 'actualizar' : 'crear' ?>">
+                <?php if(isset($proyectoEditar['id_restauracion'])): ?>
+                <input type="hidden" name="id_restauracion" value="<?= $proyectoEditar['id_restauracion'] ?>">
+                <?php endif; ?>
+
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label">Nombre del Proyecto</label>
-                        <input type="text" name="nombre_proyecto" class="form-control" placeholder="Ej. Reforestación Parque X" required>
+                        <input type="text" name="nombre_proyecto" class="form-control" placeholder="Ej. Reforestación Parque X" value="<?= htmlspecialchars($proyectoEditar['nombre_proyecto'] ?? '') ?>" required>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Tipo de Ecosistema</label>
                         <select name="tipo_ecosistema" class="form-select" required>
                             <option value="">Selecciona...</option>
-                            <option value="Bosque">Bosque</option>
-                            <option value="Río">Río / Cuenca</option>
-                            <option value="Urbano">Urbano / Parque</option>
+                            <option value="Bosque" <?= ($proyectoEditar['tipo_ecosistema'] ?? '') === 'Bosque' ? 'selected' : '' ?>>Bosque</option>
+                            <option value="Río" <?= ($proyectoEditar['tipo_ecosistema'] ?? '') === 'Río' ? 'selected' : '' ?>>Río / Cuenca</option>
+                            <option value="Urbano" <?= ($proyectoEditar['tipo_ecosistema'] ?? '') === 'Urbano' ? 'selected' : '' ?>>Urbano / Parque</option>
                         </select>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Meta de Árboles</label>
-                        <input type="number" name="arboles_meta" class="form-control" min="1" placeholder="Ej. 100" required>
+                        <input type="number" name="arboles_meta" class="form-control" min="1" placeholder="Ej. 100" value="<?= htmlspecialchars($proyectoEditar['arboles_meta'] ?? '') ?>" required>
                     </div>
                     
                     <div class="col-md-3">
@@ -57,20 +60,23 @@
 
                     <div class="col-md-8">
                         <label class="form-label">Calle principal</label>
-                        <input type="text" name="ubicacion_calle_principal" class="form-control" placeholder="Ej. Av. Morelos" required>
+                        <input type="text" name="ubicacion_calle_principal" class="form-control" placeholder="Ej. Av. Morelos" value="<?= htmlspecialchars($proyectoEditar['ubicacion_calle_principal'] ?? '') ?>" required>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label">Núm. exterior</label>
-                        <input type="text" name="ubicacion_num_exterior" class="form-control" placeholder="Ej. 12" required>
+                        <input type="text" name="ubicacion_num_exterior" class="form-control" placeholder="Ej. 12" value="<?= htmlspecialchars($proyectoEditar['ubicacion_num_exterior'] ?? '') ?>" required>
                     </div>
                     
                     <div class="col-md-12 mt-3">
                         <label class="form-label">Fecha de Inicio</label>
-                        <input type="date" name="fecha_inicio" class="form-control" required>
+                        <input type="date" name="fecha_inicio" class="form-control" value="<?= htmlspecialchars($proyectoEditar['fecha_inicio'] ?? '') ?>" required>
                     </div>
                 </div>
+                
 
-                <button type="submit" class="btn btn-success w-100 mt-4">Publicar Proyecto y Ver Voluntarios</button>
+                <button type="submit" class="btn btn-success w-100 mt-4">
+                    <?= isset($proyectoEditar['id_restauracion']) ? 'Guardar Cambios' : 'Publicar Proyecto y Ver Voluntarios' ?>
+                </button>
             </form>
         </div>
     </div>
@@ -87,34 +93,32 @@
                         <th>ID</th>
                         <th>Proyecto</th>
                         <th>Ecosistema</th>
+                        <th>Meta Árboles</th>
                         <th>Ubicación</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php if(empty($lista)): ?>
-                        <tr><td colspan="5" class="text-center">No hay proyectos registrados aún.</td></tr>
-                    <?php else: ?>
-                        <?php foreach ($lista as $proyecto): ?>
-                            <tr>
-                                <td><?= $proyecto['id_restauracion'] ?></td>
-                                <td><?= htmlspecialchars($proyecto['nombre_proyecto']) ?></td>
-                                <td><?= htmlspecialchars($proyecto['tipo_ecosistema']) ?></td>
-                                <td>
-                                    <?= htmlspecialchars($proyecto['colonia']) ?>, 
-                                    <?= htmlspecialchars($proyecto['municipio']) ?>
-                                </td>
+                     <?php foreach ($lista as $proyecto): ?>
+                         <tr>
+                            <td><?= $proyecto['id_restauracion'] ?></td>
+                            <td><?= htmlspecialchars($proyecto['nombre_proyecto']) ?></td>
+                            <td><?= htmlspecialchars($proyecto['tipo_ecosistema']) ?></td>
+                            <td><?= $proyecto['arboles_meta'] ?></td> <!-- Nuevo dato -->
+                            <td>
+                                <?= htmlspecialchars($proyecto['colonia']) ?>, 
+                                <?= htmlspecialchars($proyecto['municipio']) ?>
+                            </td>
                                 <td>
                                     <!-- Botón para ver voluntarios cerca -->
                                     <a href="/voluntario/voluntariado-cerca?id_proyecto=<?= $proyecto['id_restauracion'] ?>"                                                                             class="btn btn-sm btn-primary">Ver Voluntarios</a>
                                     
                                     <!-- Botones de Editar y Eliminar-->
-                                    <a href="/voluntario/restauracion-ambiental?editar=<?= $proyecto['id_restauracion'] ?>"                                                                     class="btn btn-sm btn-warning">Editar</a>
-                                    <a href="/voluntario/restauracion-ambiental?eliminar=<?= $proyecto['id_restauracion'] ?>"                                                                   class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro que quieres eliminar este proyecto?')">Eliminar</a>
+                                    <a href="/voluntario/restauracion?editar=<?= $proyecto['id_restauracion'] ?>" class="btn btn-sm btn-warning">Editar</a>
+                                    <a href="/voluntario/restauracion?eliminar=<?= $proyecto['id_restauracion'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro que quieres eliminar este proyecto?')">Eliminar</a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
-                    <?php endif; ?>
                 </tbody>
             </table>
         </div>
@@ -122,51 +126,68 @@
 
 
 <!-- Script de Autocompletado -->
-<script>
-const cpInput = document.getElementById('cp');
-const estadoInput = document.getElementById('estado');
-const municipioInput = document.getElementById('municipio');
-const coloniaSelect = document.getElementById('colonia');
-const cpMensaje = document.getElementById('cp_mensaje');
+    <!-- El script de autocompletado que ya tienes -->
+    <script>
+        const cpInput = document.getElementById('cp');
+        const estadoInput = document.getElementById('estado');
+        const municipioInput = document.getElementById('municipio');
+        const coloniaSelect = document.getElementById('colonia');
+        const cpMensaje = document.getElementById('cp_mensaje');
 
-async function buscarCp(cp) {
-    if (cp.length < 5) {
-        estadoInput.value = '';
-        municipioInput.value = '';
-        coloniaSelect.innerHTML = '<option value="">Escribe tu CP...</option>';
-        cpMensaje.textContent = '';
-        return;
-    }
+        async function buscarCp(cp) {
+            if (cp.length < 5) {
+                estadoInput.value = '';
+                municipioInput.value = '';
+                coloniaSelect.innerHTML = '<option value="">Escribe tu CP...</option>';
+                cpMensaje.textContent = '';
+                return;
+            }
 
-    cpMensaje.textContent = 'Buscando...';
-    try {
-        // Aquí apuntamos a tu archivo api_cp.php en la raíz
-        const resp = await fetch(`/api_cp.php?cp=${cp}`);
-        const data = await resp.json();
+            cpMensaje.textContent = 'Buscando...';
+            try {
+                const resp = await fetch(`${window.location.pathname}?buscar_cp=1&cp=${cp}`);
+                const data = await resp.json();
 
-        if (!data.encontrado) {
-            estadoInput.value = '';
-            municipioInput.value = '';
-            coloniaSelect.innerHTML = '<option value="">CP no encontrado</option>';
-            cpMensaje.textContent = 'No se encontró ese CP.';
-            return;
+                if (!data.encontrado) {
+                    estadoInput.value = '';
+                    municipioInput.value = '';
+                    coloniaSelect.innerHTML = '<option value="">CP no encontrado</option>';
+                    cpMensaje.textContent = 'No se encontró ese CP.';
+                    return;
+                }
+
+                estadoInput.value = data.estado;
+                municipioInput.value = data.municipio;
+                cpMensaje.textContent = '';
+                
+                // Llenamos el select de colonias
+                coloniaSelect.innerHTML = '<option value="">Selecciona una colonia...</option>' +
+                    data.colonias.map(c => {
+                        // Si estamos editando, marcamos la colonia que ya estaba guardada
+                        const isSelected = (<?= json_encode($proyectoEditar['id_codigo_postal'] ?? 0) ?> == c.id_codigo_postal);
+                        return `<option value="${c.id_codigo_postal}" ${isSelected ? 'selected' : ''}>${c.colonia}</option>`;
+                    }).join('');
+                    
+            } catch (err) {
+                cpMensaje.textContent = 'Error al buscar CP.';
+                console.error("Error en el fetch:", err);
+            }
         }
 
-        estadoInput.value = data.estado;
-        municipioInput.value = data.municipio;
-        cpMensaje.textContent = '';
-        coloniaSelect.innerHTML = '<option value="">Selecciona una colonia...</option>' +
-            data.colonias.map(c => `<option value="${c.id_codigo_postal}">${c.colonia}</option>`).join('');
-    } catch (err) {
-        cpMensaje.textContent = 'Error al buscar CP.';
-        console.error(err);
-    }
-}
+        cpInput.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 5);
+            buscarCp(this.value);
+        });
 
-cpInput.addEventListener('input', function () {
-    this.value = this.value.replace(/\D/g, '').slice(0, 5);
-    buscarCp(this.value);
-});
-</script>
+        //buscar el CP al cargar la página
+        <?php if (isset($proyectoEditar) && !empty($proyectoEditar['id_codigo_postal'])): ?>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cpValue = document.getElementById('cp').value;
+            if (cpValue.length === 5) {
+                buscarCp(cpValue); 
+            }
+        });
+        <?php endif; ?>
+    </script>
 </body>
 </html>

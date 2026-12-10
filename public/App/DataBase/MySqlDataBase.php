@@ -17,7 +17,6 @@ class MySqlDataBase implements DataBaseInterface {
     private static ?self $instance = null;
 
     private function __construct(){
-
         $this->host = $_ENV['HOST'] ?? '' ;
         $this->db = $_ENV['DATABASE'] ?? '';
         $this->user = $_ENV['USER']?? '';
@@ -28,7 +27,7 @@ class MySqlDataBase implements DataBaseInterface {
     private function iniciarConexion(){
         $this->con = new mysqli($this->host, $this->user, $this->pass, $this->db, $this->port);
         if($this->con->connect_error){
-            die("Error 505");
+            throw new \Exception("Error de conexión: " . $this->con->connect_error);
         }
     }
 
@@ -38,18 +37,29 @@ class MySqlDataBase implements DataBaseInterface {
     public function __wakeup(){
     }
 
-
     public static function getMySqlDataBaseInstance(): self{
         if(self::$instance === null){
             self::$instance = new self();
         }
         return self::$instance;
     }
+
     public function conectar(): mysqli
     {
-        if($this->con == null){
-            $this->iniciarConexion();
+        if ($this->con !== null) {
+            return $this->con;
         }
+
+        $this->con = new mysqli($this->host, $this->user, $this->pass, $this->db, $this->port);
+        
+        if ($this->con->connect_error) {
+            // excepción
+            throw new \Exception("Error de conexión a la BD: " . $this->con->connect_error);
+        }
+        
+        // Forzar UTF-8 para evitar los caracteres raros (MÃ©xico)
+        $this->con->set_charset("utf8mb4");
+        
         return $this->con;
     }
 
@@ -64,5 +74,3 @@ class MySqlDataBase implements DataBaseInterface {
     }
 
 }
-
-?> 

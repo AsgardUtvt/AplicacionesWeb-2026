@@ -8,6 +8,13 @@ $dotenv = Dotenv::createMutable(__DIR__);
 $dotenv->load();
 const DIR = __DIR__ . "/App/Modules/";
 $uri = ViewService::getUri();
+
+if (strpos($uri, '/voluntario/') === 0) {
+    $controller = new \App\Modules\Voluntario\Controllers\VoluntarioController();
+    $controller->index();
+    exit;
+}
+
 if($uri == '/')
 {
     $uri = "/auth/login";
