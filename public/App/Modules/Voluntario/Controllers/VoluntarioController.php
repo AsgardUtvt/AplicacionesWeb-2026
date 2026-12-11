@@ -59,7 +59,7 @@ class VoluntarioController extends Controller {
             $proyectoEditar = $modelo->obtenerProyecto((int)$_GET['editar']);
         }
 
-        // 5. Mostrar Voluntarios Cerca (si se pide)
+        // 5. Mostrar Voluntarios Cerca
         if (isset($_GET['id_proyecto'])) {
             $modelVol = new VoluntarioModel();
             $lista = $modelVol->obtenerVoluntariosCerca((int)$_GET['id_proyecto']);
@@ -71,7 +71,6 @@ class VoluntarioController extends Controller {
         $modelo = new RestauracionModel();
         $lista = $modelo->consultarTodos(); 
         
-        // Incluimos la vista pasándole las variables
         require_once __DIR__ . '/../Views/RestauracionView.php'; 
         exit;
     }

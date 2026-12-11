@@ -113,13 +113,16 @@ class RestauracionModel {
      * Lista todos los proyectos (opcional, útil para una vista de listado)
      */
     public function consultarTodos(): array {
+        // Traemos el id_usuario del dueño desde usuario_voluntariado
         $sql = "SELECT r.id_restauracion, r.nombre_proyecto, r.tipo_ecosistema, r.arboles_meta, r.fecha_inicio,
-                       cp.codigo_postal, cp.colonia, m.municipio, e.estado
+                       cp.codigo_postal, cp.colonia, m.municipio, e.estado,
+                       uv.id_usuario AS id_duenio
                 FROM restauracion r
                 INNER JOIN ubicacion u ON r.id_ubicacion = u.id_ubicacion
                 INNER JOIN codigo_postal cp ON u.id_codigo_postal = cp.id_codigo_postal
                 INNER JOIN municipio m ON cp.id_municipio = m.id_municipio
                 INNER JOIN estado e ON m.id_estado = e.id_estado
+                LEFT JOIN usuario_voluntariado uv ON r.id_restauracion = uv.id_voluntariado
                 ORDER BY r.id_restauracion DESC";
         $res = $this->con->query($sql);
         return $res ? $res->fetch_all(MYSQLI_ASSOC) : [];
@@ -206,5 +209,17 @@ class RestauracionModel {
             $this->con->rollback();
             return ["ok" => false, "error" => $e->getMessage()];
         }
+    }
+        // Verifica si un usuario es el propietario de un proyecto
+    public function esPropietario(int $id_restauracion, int $idUsuario): bool {
+        $sql = "SELECT uv.id_usuario 
+                FROM usuario_voluntariado uv
+                WHERE uv.id_voluntariado = ? AND uv.id_usuario = ?";
+        $stmt = $this->con->prepare($sql);
+        $stmt->bind_param("ii", $id_restauracion, $idUsuario);
+        $stmt->execute();
+        $res = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return (bool)$res;
     }
 }
